@@ -1,0 +1,23 @@
+name: release
+on:
+  push:
+    tags: ['v*']
+permissions:
+  contents: write
+jobs:
+  release:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with: { dotnet-version: 8.0.x }
+      - name: Version depuis le tag
+        id: v
+        shell: pwsh
+        run: echo "version=$('${{ github.ref_name }}'.TrimStart('v'))" >> $env:GITHUB_OUTPUT
+      - run: dotnet tool install -g vpk --version 1.2.161
+      - run: dotnet publish src/Island/Island.csproj -c Release -r win-x64 --self-contained false -p:Version=${{ steps.v.outputs.version }} -o publish
+      - name: Créer l'installateur
+        run: vpk pack --packId Island --packTitle Island --packVersion ${{ steps.v.outputs.version }} --packDir publish --mainExe Island.exe --framework net8.0-x64-desktop --outputDir Releases
+      - name: Publier sur GitHub
+        run: vpk upload github --repoUrl https://github.com/${{ github.repository }} --token ${{ secrets.GITHUB_TOKEN }} --outputDir Releases --publish --releaseName "Island ${{ steps.v.outputs.version }}" --tag ${{ github.ref_name }}

@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Island – Paramètres</title>
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+--desk:#d6dadd;--surf:#f6f6f6;--side:#eeeeee;--grp:#fff;--line:#e6e6e6;--ink:#1a1a1a;--mute:#5f5f5f;--acc:#005fb8;--onacc:#fff;--ctlb:#7d7d7d;--sel:#e2e2e2;--raise:#fff}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--desk:#101214;--surf:#202020;--side:#1a1a1a;--grp:#2a2a2a;--line:#383838;--ink:#f2f2f2;--mute:#a6a6a6;--acc:#60cdff;--onacc:#00263a;--ctlb:#9a9a9a;--sel:#333;--raise:#454545}}
+:root[data-theme="dark"]{--desk:#101214;--surf:#202020;--side:#1a1a1a;--grp:#2a2a2a;--line:#383838;--ink:#f2f2f2;--mute:#a6a6a6;--acc:#60cdff;--onacc:#00263a;--ctlb:#9a9a9a;--sel:#333;--raise:#454545}
+*,*:before,*:after{box-sizing:inherit}
+html,body{height:100%}
+body{margin:0;background:var(--desk);color:var(--ink);font:14px/1.45 "Segoe UI Variable Text","Segoe UI Variable","Segoe UI",system-ui,sans-serif;padding:24px}
+.win{max-width:1000px;margin:0 auto;height:min(720px,calc(100% - 0px));display:grid;grid-template-rows:36px minmax(0,1fr);background:var(--surf);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.tb{display:flex;align-items:center;gap:8px;padding-left:12px;font-size:12px;background:var(--side)}
+.tb b{font-weight:400;flex:1}
+.tb button{all:unset;width:46px;height:36px;display:grid;place-items:center;cursor:default}
+.tb button:hover{background:var(--sel)}.tb button.x:hover{background:#c42b1c;color:#fff}
+.body{display:grid;grid-template-columns:228px minmax(0,1fr);min-height:0}
+.side{background:var(--side);padding:8px 10px 12px;display:flex;flex-direction:column;gap:2px;overflow:auto}
+.side h2{font-size:12px;font-weight:600;color:var(--mute);margin:14px 10px 4px}
+.side a{color:inherit;text-decoration:none;padding:7px 10px;border-radius:6px}
+.side a:hover{background:var(--sel)}.side a[aria-current]{background:var(--sel);font-weight:600}
+.side a:focus-visible,.bt:focus-visible,.mb:focus-visible{outline:2px solid var(--acc);outline-offset:1px}
+.side .end{margin-top:auto}
+main{overflow:auto;padding:22px 32px 40px;min-width:0}
+main:focus{outline:none}
+h1{font-size:26px;line-height:1.2;font-weight:600;letter-spacing:-.015em;margin:0 0 18px}
+h3{font-size:13px;font-weight:600;margin:26px 0 8px}
+h3:first-of-type{margin-top:0}
+.grp{background:var(--grp);border-radius:8px}
+.row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:20px;align-items:center;padding:11px 16px;min-height:52px}
+.row+.row{border-top:1px solid var(--line)}
+.l{font-size:14px}.d{font-size:12px;color:var(--mute);margin-top:1px;max-width:52ch}
+.c{display:flex;align-items:center;gap:10px;justify-content:flex-end}
+.v,.o{font-size:13px;color:var(--mute);font-variant-numeric:tabular-nums}
+.n{font-size:12px;color:var(--mute);max-width:60ch;margin:12px 2px 0}
+.tg{position:relative;display:flex;align-items:center;gap:10px;cursor:pointer}
+.tg input{position:absolute;opacity:0;width:40px;height:20px;margin:0;cursor:pointer}
+.tg i{width:40px;height:20px;border-radius:10px;border:1px solid var(--ctlb);position:relative;transition:background .15s,border-color .15s}
+.tg i:after{content:"";position:absolute;left:4px;top:4px;width:10px;height:10px;border-radius:50%;background:var(--ctlb);transition:left .15s,width .15s,height .15s,top .15s,background .15s}
+.tg:hover i:after{width:12px;height:12px;top:3px}
+.tg input:checked+i{background:var(--acc);border-color:var(--acc)}
+.tg input:checked+i:after{left:23px;background:var(--onacc)}
+.tg input:checked:hover+i:after{left:22px}
+.tg span{font-size:13px;min-width:70px;color:var(--mute)}
+.tg span:before{content:"Désactivé"}.tg input:checked~span:before{content:"Activé"}
+.tg input:focus-visible+i{outline:2px solid var(--acc);outline-offset:2px}
+.tg input:disabled,.tg input:disabled+i{opacity:.4;cursor:not-allowed}.tg input:disabled~span{opacity:.5}
+.seg{display:flex;background:var(--sel);padding:2px;border-radius:7px}
+.seg label{position:relative}
+.seg input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}
+.seg span{display:block;padding:4px 14px;border-radius:5px;font-size:13px}
+.seg input:checked+span{background:var(--raise);font-weight:600}
+.seg input:not(:checked)+span:hover{background:color-mix(in srgb,var(--raise) 45%,transparent)}
+.seg input:focus-visible+span{outline:2px solid var(--acc);outline-offset:1px}
+.rg{display:flex;align-items:center;gap:12px}
+.rg input{-webkit-appearance:none;appearance:none;width:190px;height:18px;background:transparent;margin:0;cursor:pointer;--p:50%}
+.rg input::-webkit-slider-runnable-track{height:4px;border-radius:2px;background:linear-gradient(90deg,var(--acc) var(--p),var(--ctlb) var(--p))}
+.rg input::-moz-range-track{height:4px;border-radius:2px;background:var(--ctlb)}
+.rg input::-moz-range-progress{height:4px;border-radius:2px;background:var(--acc)}
+.rg input::-webkit-slider-thumb{-webkit-appearance:none;width:18px;height:18px;border-radius:50%;background:var(--raise);border:1px solid var(--ctlb);margin-top:-7px;box-shadow:inset 0 0 0 4px var(--acc);transition:box-shadow .12s}
+.rg input::-moz-range-thumb{width:16px;height:16px;border-radius:50%;background:var(--raise);border:1px solid var(--ctlb);box-shadow:inset 0 0 0 4px var(--acc)}
+.rg input:hover::-webkit-slider-thumb{box-shadow:inset 0 0 0 3px var(--acc)}
+.rg input:focus-visible{outline:2px solid var(--acc);outline-offset:3px;border-radius:4px}
+.rg .o{min-width:52px;text-align:right}
+select,.bt{font:inherit;font-size:13px;color:var(--ink);background:var(--raise);border:1px solid var(--line);border-bottom-color:var(--ctlb);border-radius:5px;padding:5px 12px}
+select{padding-right:30px;-webkit-appearance:none;appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%23888' stroke-width='1.4'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 10px center}
+select:hover,.bt:hover{background-color:var(--sel)}
+select:focus-visible{outline:2px solid var(--acc);outline-offset:1px}
+.bt:disabled{opacity:.5}
+.bt.rec{border-color:var(--acc);color:var(--acc)}
+.kc{display:flex;gap:4px;align-items:center;font-size:12px}
+.kc kbd{font:inherit;padding:2px 7px;border:1px solid var(--ctlb);border-bottom-width:2px;border-radius:4px;background:var(--raise)}
+.kc em{font-style:normal;color:var(--acc)}
+.pv{position:relative;height:150px;border-radius:8px;overflow:hidden;margin-bottom:24px;background:linear-gradient(115deg,#5d7686,#8fa5b1 52%,#c9b9a6)}
+.pv:before{content:"";position:absolute;left:0;right:0;top:0;height:5px;background:#000}
+.pv .w{position:absolute;left:10%;bottom:-24px;width:42%;height:78px;background:rgba(255,255,255,.22);border-radius:6px}
+.pv .w+.w{left:56%;width:34%;bottom:-40px;background:rgba(0,0,0,.18)}
+.pp{position:absolute;left:50%;top:calc(var(--top,12px) + 5px);transform:translateX(-50%);width:calc(190px*var(--sz,1));height:calc(36px*var(--sz,1));border-radius:99px;display:flex;align-items:center;gap:calc(8px*var(--sz,1));padding:0 calc(11px*var(--sz,1));color:#fff;font-size:calc(12px*var(--sz,1));font-weight:600;background:#000;white-space:nowrap}
+.pp .cv{width:calc(22px*var(--sz,1));height:calc(22px*var(--sz,1));border-radius:calc(7px*var(--sz,1));background:linear-gradient(145deg,#e8d5b8,#8a6f55 55%,#2d3b52);flex:none}
+.pp span{flex:1}
+.pp u{display:inline-block;width:2px;height:10px;margin-left:2px;background:rgba(255,255,255,.85);border-radius:1px;text-decoration:none}
+.pp u:nth-child(2){height:5px}.pp u:nth-child(3){height:13px}
+.pv.glass .pp{background:rgba(255,255,255,.05);backdrop-filter:blur(2px) saturate(1.5);-webkit-backdrop-filter:blur(2px) saturate(1.5);box-shadow:inset 2px 2px 3px -1px rgba(255,255,255,.8),inset -2px -2px 3px -1px rgba(255,255,255,.4);text-shadow:0 1px 6px rgba(0,0,0,.5)}
+.pv.glass .pp:before{content:"";position:absolute;inset:0;border-radius:inherit;padding:1.5px;background:conic-gradient(from 200deg,#ffd27a,#ff7a9a,#6aa8ff,#7affd1,#ffd27a);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;opacity:.7;pointer-events:none}
+@keyframes pd{0%{opacity:0;transform:translate(-50%,-48px) scale(.55,1.25)}40%{opacity:1;transform:translate(-50%,calc(8px*var(--bo,1))) scale(.92,1.12)}68%{transform:translate(-50%,calc(-3px*var(--bo,1))) scale(1.04,.95)}100%{transform:translate(-50%,0) scale(1)}}
+@keyframes pf{from{opacity:0;transform:translate(-50%,-14px)}to{opacity:1;transform:translate(-50%,0)}}
+.pp.drop{animation:pd var(--dur,.9s) cubic-bezier(.3,.7,.4,1) both}
+.pv.nd .pp.drop{animation-name:pf}.pv.rm .pp.drop{animation:none}
+.mm{display:flex;align-items:flex-end;gap:12px;margin-bottom:18px}
+.mb{all:unset;box-sizing:border-box;display:grid;place-items:center;font-size:20px;font-weight:600;border:2px solid var(--ctlb);border-radius:4px;background:var(--grp);cursor:pointer}
+.mb[aria-pressed=true]{border-color:var(--acc)}.mb.off{border-style:dashed;color:var(--mute)}
+.mb:hover{background:var(--sel)}
+@media (max-width:720px){body{padding:0}.win{border-radius:0;border:0;height:100%}.body{grid-template-columns:1fr;grid-template-rows:auto minmax(0,1fr)}
+.side{flex-direction:row;overflow-x:auto;padding:6px}.side h2{display:none}.side a{white-space:nowrap}.side .end{margin:0}main{padding:18px 16px 32px}.rg input{width:120px}.row{gap:12px}}
+@media (prefers-reduced-motion:reduce){.pp.drop{animation:none}.tg i,.tg i:after{transition:none}}
+</style>
+</head>
+<body>
+<div class="win">
+  <div class="tb"><svg width="16" height="10" aria-hidden="true"><rect width="16" height="10" rx="5" fill="currentColor"/></svg><b>Island – Paramètres</b>
+    <button aria-label="Réduire"><svg width="10" height="10"><path d="M0 5h10" stroke="currentColor"/></svg></button>
+    <button aria-label="Agrandir"><svg width="10" height="10"><rect x=".5" y=".5" width="9" height="9" fill="none" stroke="currentColor"/></svg></button>
+    <button class="x" aria-label="Fermer"><svg width="10" height="10"><path d="M0 0l10 10M10 0L0 10" stroke="currentColor"/></svg></button></div>
+  <div class="body"><nav class="side" id="nav" aria-label="Sections"></nav><main id="main" tabindex="-1"><div class="pv" id="pv" hidden><div class="w"></div><div class="w"></div><div class="pp drop" id="pp"><i class="cv"></i><span>Midnight City</span><u></u><u></u><u></u></div></div><div id="ps"></div></main></div>
+</div>
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)};
+var tg=function(id,on,dis){return '<label class="tg"><input type="checkbox" id="'+id+'"'+(on?' checked':'')+(dis?' disabled':'')+'><i></i><span></span></label>'};
+var R=function(l,d,c){return '<div class="row"><div><div class="l">'+l+'</div>'+(d?'<div class="d">'+d+'</div>':'')+'</div><div class="c">'+c+'</div></div>'};
+var G=function(t,r){return '<h3>'+t+'</h3><div class="grp">'+r.join('')+'</div>'};
+var seg=function(n,o,s){return '<div class="seg" role="radiogroup">'+o.map(function(x){return '<label><input type="radio" name="'+n+'" value="'+x[0]+'"'+(x[0]===s?' checked':'')+'><span>'+x[1]+'</span></label>'}).join('')+'</div>'};
+var rg=function(id,a,b,v,u){return '<div class="rg"><input type="range" id="'+id+'" min="'+a+'" max="'+b+'" value="'+v+'" data-u="'+u+'" aria-label="'+id+'"><span class="o" id="'+id+'o"></span></div>'};
+var sel=function(id,o){return '<select id="'+id+'">'+o.map(function(x){return '<option>'+x+'</option>'}).join('')+'</select>'};
+var K={k1:'Ctrl + Alt + I',k2:'Ctrl + Alt + Espace'};
+var key=function(id){return '<span class="kc" id="'+id+'"></span><button class="bt" data-rec="'+id+'">Modifier</button>'};
+var P={
+general:['Général',G('Démarrage',[R('Lancer Island avec Windows','La pilule reste cachée jusqu’au premier événement.',tg('a1',1)),R('Icône dans la zone de notification','Nécessaire pour quitter l’application ou rouvrir ces réglages.',tg('a2',1,1))])+G('Raccourcis globaux',[R('Afficher ou masquer la pilule','Fonctionne même quand une autre fenêtre est active.',key('k1')),R('Lecture et pause','',key('k2'))])+G('Langue',[R('Langue de l’interface','',sel('lg',['Français','English']))])],
+appearance:['Apparence',G('Pilule',[R('Style','',seg('st',[['noir','Noir'],['glass','Verre liquide']],'noir')),R('Déformation du fond','Plie le fond d’écran sur les bords du verre. Disponible avec le style Verre liquide.',tg('rf',1,1)),R('Taille','',rg('sz',80,130,100,' %')),R('Distance du bord haut','',rg('tp',4,28,12,' px'))])+G('Couleurs',[R('Suivre la couleur d’accentuation de Windows','Utilisée pour la progression et les minuteurs.',tg('ac',1))])],
+animation:['Animation',G('Mouvement',[R('Vitesse','',rg('sp',50,200,100,' %')),R('Rebond','',seg('bo',[['0.4','Discret'],['1','Normal'],['1.7','Marqué']],'1')),R('Goutte au bord de l’écran','La pilule sort du bord comme une goutte avant de se détacher.',tg('dp',1))])+G('Accessibilité',[R('Réduire les animations','Suit le réglage « Effets d’animation » de Windows.',tg('rm',0))])+'<p class="n"><button class="bt" id="rp">Rejouer l’animation</button></p>'],
+screens:['Écrans','<div class="mm" id="mm"></div><div id="mr"></div>'],
+media:['Médias',G('Déclenchement',[R('Afficher au lancement d’une musique','',tg('m1',1)),R('Durée d’affichage','',sel('md',['3 s','4 s','6 s'])),R('Afficher en touchant le haut de l’écran','',tg('m2',1)),R('Masquer pendant les jeux et vidéos en plein écran','Windows ne permet pas d’afficher par-dessus un plein écran exclusif.',tg('m3',1))])+G('Applications détectées',[R('Spotify','Lecture en cours',tg('s1',1)),R('Microsoft Edge','En pause',tg('s2',1)),R('foobar2000','Inactif',tg('s3',0)),R('VLC media player','Inactif',tg('s4',1))])+'<p class="n">Island lit les applications qui s’annoncent à Windows par les contrôles multimédias du système.</p>'],
+performance:['Performance',G('Effets',[R('Qualité','<span id="qd"></span>',seg('q',[['eco','Économe'],['mid','Équilibré'],['hi','Fidèle']],'mid'))])+G('Veille',[R('Suspendre quand la session est verrouillée','',tg('p1',1)),R('Mettre à jour la progression seulement quand la pilule est visible','Évite de réveiller le processeur pour rien.',tg('p2',1,1))])],
+about:['À propos',G('Island',[R('Version','','<span class="v">0.1.0 (aperçu)</span>'),R('Mises à jour','<span id="us">Dernière vérification : jamais.</span>','<button class="bt" id="uc">Rechercher</button>'),R('Canal','',sel('ch',['Stable','Préversion'])),R('Journaux','Utiles si l’affichage se comporte mal.','<button class="bt">Ouvrir le dossier</button>')])]
+};
+var N=[['Application',['general']],['Rendu',['appearance','animation','performance']],['Sources',['screens','media']]];
+$('nav').innerHTML=N.map(function(g){return '<h2>'+g[0]+'</h2>'+g[1].map(function(k){return '<a href="#'+k+'">'+P[k][0]+'</a>'}).join('')}).join('')+'<a class="end" href="#about">À propos</a>';
+$('ps').innerHTML=Object.keys(P).map(function(k){return '<section id="p-'+k+'" hidden><h1>'+P[k][0]+'</h1>'+P[k][1]+'</section>'}).join('');
+function route(){var h=location.hash.slice(1);if(!P[h])h='general';
+ Object.keys(P).forEach(function(k){$('p-'+k).hidden=k!==h});
+ document.querySelectorAll('#nav a').forEach(function(a){if(a.getAttribute('href')==='#'+h)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
+ $('pv').hidden=!(h==='appearance'||h==='animation');document.title='Island – '+P[h][0];$('main').scrollTop=0;if(!$('pv').hidden)play()}
+window.addEventListener('hashchange',route);
+var pv=$('pv'),pp=$('pp');
+function play(){pp.classList.remove('drop');void pp.offsetWidth;pp.classList.add('drop')}
+function caps(id,txt){$(id).innerHTML=txt==='rec'?'<em>Appuyez sur les touches…</em>':txt.split(' + ').map(function(x){return '<kbd>'+x+'</kbd>'}).join('')}
+caps('k1',K.k1);caps('k2',K.k2);
+function rng(el){var p=(el.value-el.min)/(el.max-el.min)*100;el.style.setProperty('--p',p+'%');$(el.id+'o').textContent=el.value+el.dataset.u}
+document.querySelectorAll('input[type=range]').forEach(rng);
+var QD={eco:'Sans déformation du fond. Animations limitées à 30 images par seconde.',mid:'Déformation du fond pendant l’apparition seulement. 60 images par seconde.',hi:'Déformation du fond en continu. 60 images par seconde, ou la fréquence de l’écran si elle est plus élevée.'};
+$('qd').textContent=QD.mid;
+var main=$('main');
+main.addEventListener('input',function(e){var t=e.target;if(t.type!=='range')return;rng(t);
+ if(t.id==='sz')pv.style.setProperty('--sz',t.value/100);if(t.id==='tp')pv.style.setProperty('--top',t.value+'px');
+ if(t.id==='sp'){pv.style.setProperty('--dur',(.9/(t.value/100))+'s')}});
+main.addEventListener('change',function(e){var t=e.target,i=t.id,n=t.name;
+ if(n==='st'){pv.classList.toggle('glass',t.value==='glass');$('rf').disabled=t.value!=='glass';play()}
+ else if(n==='bo'){pv.style.setProperty('--bo',t.value);play()}
+ else if(n==='q'){$('qd').textContent=QD[t.value]}
+ else if(i==='dp'){pv.classList.toggle('nd',!t.checked);play()}
+ else if(i==='rm')pv.classList.toggle('rm',t.checked);
+ else if(i==='sp')play()});
+main.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;
+ if(b.id==='rp')play();
+ if(b.id==='uc'){b.disabled=true;b.textContent='Recherche…';$('us').textContent='Connexion au serveur de mises à jour…';
+  setTimeout(function(){b.disabled=false;b.textContent='Rechercher';var d=new Date();$('us').textContent='Island est à jour. Vérifié à '+d.getHours()+' h '+('0'+d.getMinutes()).slice(-2)+'.'},1400)}
+ if(b.dataset.rec)rec(b)});
+var cur=null;
+function rec(b){if(cur)stop();cur={b:b,id:b.dataset.rec};b.textContent='Annuler';b.classList.add('rec');caps(cur.id,'rec')}
+function stop(){if(!cur)return;cur.b.textContent='Modifier';cur.b.classList.remove('rec');caps(cur.id,K[cur.id]);cur=null}
+document.addEventListener('keydown',function(e){if(!cur)return;e.preventDefault();
+ if(e.key==='Escape'){stop();return}
+ if(['Control','Alt','Shift','Meta'].indexOf(e.key)>-1||!(e.ctrlKey||e.altKey||e.metaKey))return;
+ var k=e.key===' '?'Espace':e.key.length===1?e.key.toUpperCase():e.key;
+ K[cur.id]=(e.ctrlKey?'Ctrl + ':'')+(e.altKey?'Alt + ':'')+(e.shiftKey?'Maj + ':'')+(e.metaKey?'Win + ':'')+k;stop()});
+var M=[{n:'Écran 1',r:'2560 × 1440',s:'125 %',w:128,h:72,on:1,p:0,main:1},{n:'Écran 2',r:'1920 × 1080',s:'100 %',w:96,h:54,on:1,p:0}],ms=0;
+function mons(){$('mm').innerHTML=M.map(function(m,i){return '<button class="mb'+(m.on?'':' off')+'" style="width:'+m.w+'px;height:'+m.h+'px" aria-pressed="'+(i===ms)+'" aria-label="'+m.n+(m.main?', principal':'')+'" data-m="'+i+'">'+(i+1)+'</button>'}).join('');
+ var m=M[ms];$('mr').innerHTML=G(m.n+(m.main?' (principal)':''),[R('Afficher la pilule sur cet écran','',tg('mo',m.on)),R('Position horizontale','',sel('mp',['Centre','Gauche','Droite'])),R('Résolution','','<span class="v">'+m.r+' · échelle '+m.s+'</span>')].concat(m.main?[R('Notifications','Elles apparaissent sur l’écran principal.','<span class="v">Oui</span>')]:[]));
+ $('mp').selectedIndex=m.p}
+mons();
+$('p-screens').addEventListener('click',function(e){var b=e.target.closest('.mb');if(b){ms=+b.dataset.m;mons()}});
+$('p-screens').addEventListener('change',function(e){if(e.target.id==='mo'){M[ms].on=e.target.checked?1:0;mons();$('mo').focus()}if(e.target.id==='mp')M[ms].p=e.target.selectedIndex});
+route();
+})();
+</script>
+</body>
+</html>
