@@ -372,8 +372,6 @@
           <TextBlock x:Name="SearchHint" IsHitTestVisible="False" Margin="11,0,0,0" VerticalAlignment="Center"
                      FontSize="13" Foreground="{DynamicResource Mute}"/>
         </Grid>
-        <RadioButton x:Name="NavAbout" DockPanel.Dock="Bottom" Style="{StaticResource Nav}" GroupName="nav"
-                     Tag="about" Content="À propos" Checked="NavChecked"/>
         <ScrollViewer VerticalScrollBarVisibility="Auto" Focusable="False">
           <StackPanel x:Name="NavList">
             <TextBlock x:Name="HeadPrefs" Style="{StaticResource NavHead}" Text="PRÉFÉRENCES"/>
