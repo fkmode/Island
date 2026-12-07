@@ -207,8 +207,8 @@ public partial class SettingsWindow : Window
         {
             var peer = System.Windows.Automation.Peers.UIElementAutomationPeer.FromElement(Scroller)
                        ?? System.Windows.Automation.Peers.UIElementAutomationPeer.CreatePeerForElement(Scroller);
-            peer?.RaiseNotificationEvent(System.Windows.Automation.Peers.AutomationNotificationKind.ActionCompleted,
-                System.Windows.Automation.Peers.AutomationNotificationProcessing.MostRecent, title, "island-page");
+            peer?.RaiseNotificationEvent(System.Windows.Automation.AutomationNotificationKind.ActionCompleted,
+                System.Windows.Automation.AutomationNotificationProcessing.MostRecent, title, "island-page");
         }
         catch { }
     }

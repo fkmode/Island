@@ -517,8 +517,8 @@ public partial class IslandWindow : Window
             var peer = System.Windows.Automation.Peers.UIElementAutomationPeer.FromElement(FullTitle)
                        ?? System.Windows.Automation.Peers.UIElementAutomationPeer.CreatePeerForElement(FullTitle);
             string text = string.IsNullOrWhiteSpace(artist) ? title : title + " – " + artist;
-            peer?.RaiseNotificationEvent(System.Windows.Automation.Peers.AutomationNotificationKind.ActionCompleted,
-                System.Windows.Automation.Peers.AutomationNotificationProcessing.MostRecent, text, "island-track");
+            peer?.RaiseNotificationEvent(System.Windows.Automation.AutomationNotificationKind.ActionCompleted,
+                System.Windows.Automation.AutomationNotificationProcessing.MostRecent, text, "island-track");
         }
         catch { }
     }
