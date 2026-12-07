@@ -7,6 +7,11 @@ permissions:
 jobs:
   release:
     runs-on: windows-latest
+    env:
+      # Signature (facultative) : si ces deux secrets existent dans le dépôt, l'installateur et l'exécutable sont signés.
+      # Réglages du dépôt > Secrets and variables > Actions. Voir README, section « Signer l'installateur ».
+      CERT_PFX_BASE64: ${{ secrets.WINDOWS_CERT_PFX_BASE64 }}
+      CERT_PASSWORD: ${{ secrets.WINDOWS_CERT_PASSWORD }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-dotnet@v4
@@ -18,6 +23,19 @@ jobs:
       - run: dotnet tool install -g vpk --version 1.2.161
       - run: dotnet publish src/Island/Island.csproj -c Release -r win-x64 --self-contained false -p:Version=${{ steps.v.outputs.version }} -o publish
       - name: Créer l'installateur
-        run: vpk pack --packId Island --packTitle Island --packVersion ${{ steps.v.outputs.version }} --packDir publish --mainExe Island.exe --framework net8.0-x64-desktop --outputDir Releases
+        shell: pwsh
+        run: |
+          $packArgs = @('pack', '--packId', 'Island', '--packTitle', 'Island', '--packVersion', '${{ steps.v.outputs.version }}',
+                        '--packDir', 'publish', '--mainExe', 'Island.exe', '--framework', 'net8.0-x64-desktop', '--runtime', 'win-x64',
+                        '--icon', 'src/Island/Assets/Island.ico', '--outputDir', 'Releases')
+          if ($env:CERT_PFX_BASE64) {
+            $pfx = Join-Path $env:RUNNER_TEMP 'cert.pfx'
+            [IO.File]::WriteAllBytes($pfx, [Convert]::FromBase64String($env:CERT_PFX_BASE64))
+            $packArgs += @('--signParams', "/f `"$pfx`" /p `"$env:CERT_PASSWORD`" /fd sha256 /tr http://timestamp.digicert.com /td sha256")
+            Write-Host 'Signature activée.'
+          } else {
+            Write-Host 'Aucun certificat configuré : installateur non signé (Windows SmartScreen affichera un avertissement).'
+          }
+          vpk @packArgs
       - name: Publier sur GitHub
         run: vpk upload github --repoUrl https://github.com/${{ github.repository }} --token ${{ secrets.GITHUB_TOKEN }} --outputDir Releases --publish --releaseName "Island ${{ steps.v.outputs.version }}" --tag ${{ github.ref_name }}

@@ -3,7 +3,7 @@ using System.Runtime.InteropServices;
 
 namespace Island;
 
-/// Détecte la souris touchant le bord haut d'un écran. Hook bas niveau : appelé seulement quand la souris bouge,
+/// Détecte la souris touchant le bord haut (ou bas, selon Bottom) d'un écran. Hook bas niveau : appelé seulement quand la souris bouge,
 /// et ne fait aucune allocation (le callback doit rester très court).
 public sealed class TopEdgeHook : IDisposable
 {
@@ -12,6 +12,9 @@ public sealed class TopEdgeHook : IDisposable
     System.Drawing.Rectangle[] _b = Array.Empty<System.Drawing.Rectangle>();
     int _inside = -1;
     public event Action<int>? Touched;
+
+    /// Surveille le bord bas au lieu du bord haut.
+    public bool Bottom { get; set; }
 
     public TopEdgeHook()
     {
@@ -31,8 +34,10 @@ public sealed class TopEdgeHook : IDisposable
             if (idx >= 0)
             {
                 var r = _b[idx];
-                if (y <= r.Top + 1) { if (_inside != idx) { _inside = idx; Touched?.Invoke(idx); } }
-                else if (y > r.Top + 80) _inside = -1;
+                bool touch = Bottom ? y >= r.Bottom - 2 : y <= r.Top + 1;
+                bool away = Bottom ? y < r.Bottom - 80 : y > r.Top + 80;
+                if (touch) { if (_inside != idx) { _inside = idx; Touched?.Invoke(idx); } }
+                else if (away) _inside = -1;
             }
         }
         return Native.CallNextHookEx(_h, n, w, l);

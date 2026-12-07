@@ -1,41 +1,60 @@
 <Window x:Class="Island.IslandWindow"
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-        Title="Island" Width="380" Height="190" WindowStyle="None" AllowsTransparency="True"
+        Title="Island" Width="380" Height="220" WindowStyle="None" AllowsTransparency="True"
         Background="Transparent" ShowInTaskbar="False" Topmost="True" ShowActivated="False"
         ResizeMode="NoResize" Focusable="False" UseLayoutRounding="True">
-  <Canvas x:Name="Root" RenderTransformOrigin="0.5,0">
+  <Canvas x:Name="Root">
     <Path x:Name="Neck" Fill="Black"/>
     <Border x:Name="Pill" Background="Black" Width="64" Height="22" CornerRadius="11"
-            RenderTransformOrigin="0.5,0" MouseLeftButtonUp="PillClick">
-      <Grid x:Name="Content" Opacity="0">
-        <Grid x:Name="Mini" Margin="10,0" Visibility="Collapsed">
-          <Grid.ColumnDefinitions><ColumnDefinition Width="24"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
-          <Border x:Name="MiniCover" Width="24" Height="24" CornerRadius="8" Background="#3A3A3A"/>
-          <TextBlock x:Name="MiniTitle" Grid.Column="1" Margin="8,0,0,0" Foreground="White" FontSize="12"
-                     FontWeight="SemiBold" VerticalAlignment="Center" TextTrimming="CharacterEllipsis"/>
-        </Grid>
-        <Grid x:Name="Full" Margin="14,12" Visibility="Collapsed">
-          <Grid.RowDefinitions><RowDefinition Height="46"/><RowDefinition Height="Auto"/><RowDefinition Height="*"/></Grid.RowDefinitions>
-          <StackPanel Orientation="Horizontal">
-            <Border x:Name="FullCover" Width="46" Height="46" CornerRadius="12" Background="#3A3A3A"/>
-            <StackPanel Margin="10,0,0,0" VerticalAlignment="Center" Width="170">
-              <TextBlock x:Name="FullTitle" Foreground="White" FontSize="12" FontWeight="SemiBold" TextTrimming="CharacterEllipsis"/>
-              <TextBlock x:Name="FullArtist" Foreground="#AAAAAA" FontSize="11" TextTrimming="CharacterEllipsis"/>
+            RenderTransformOrigin="0.5,0" MouseLeftButtonUp="PillClick" MouseWheel="PillWheel">
+      <Grid>
+        <Grid x:Name="Content" Opacity="0">
+          <!-- Les titres sont dans un Canvas : la mise en page ne les rogne pas, et le Border parent les masque.
+               C'est ce qui permet le défilement horizontal des titres trop longs. -->
+          <Grid x:Name="Mini" Margin="10,0" Visibility="Collapsed" ClipToBounds="True">
+            <Grid.ColumnDefinitions><ColumnDefinition Width="24"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+            <Border x:Name="MiniCover" Width="24" Height="24" CornerRadius="8" Background="#3A3A3A"/>
+            <Border Grid.Column="1" Margin="8,0,0,0" Height="16" ClipToBounds="True" VerticalAlignment="Center">
+              <Canvas>
+                <TextBlock x:Name="MiniTitle" Foreground="White" FontSize="12" FontWeight="SemiBold"/>
+              </Canvas>
+            </Border>
+          </Grid>
+          <Grid x:Name="Full" Margin="14,12" Visibility="Collapsed">
+            <Grid.RowDefinitions><RowDefinition Height="46"/><RowDefinition Height="Auto"/><RowDefinition Height="*"/></Grid.RowDefinitions>
+            <StackPanel Orientation="Horizontal">
+              <Border x:Name="FullCover" Width="46" Height="46" CornerRadius="12" Background="#3A3A3A"/>
+              <StackPanel Margin="10,0,0,0" VerticalAlignment="Center" Width="170">
+                <Border Height="16" ClipToBounds="True">
+                  <Canvas><TextBlock x:Name="FullTitle" Foreground="White" FontSize="12" FontWeight="SemiBold"/></Canvas>
+                </Border>
+                <Border Height="15" ClipToBounds="True">
+                  <Canvas><TextBlock x:Name="FullArtist" Foreground="#AAAAAA" FontSize="11"/></Canvas>
+                </Border>
+              </StackPanel>
+              <Image x:Name="SrcIcon" Width="16" Height="16" VerticalAlignment="Top" Margin="0,3,0,0" Visibility="Collapsed"
+                     RenderOptions.BitmapScalingMode="HighQuality"/>
             </StackPanel>
-          </StackPanel>
-          <Border Grid.Row="1" Height="4" Width="242" Margin="0,8,0,0" Background="#333333" CornerRadius="2" HorizontalAlignment="Left">
-            <Border x:Name="Fill" Width="0" Background="White" CornerRadius="2" HorizontalAlignment="Left"/>
-          </Border>
-          <StackPanel Grid.Row="2" Orientation="Horizontal" HorizontalAlignment="Center" VerticalAlignment="Center">
-            <Border Width="32" Height="32" Background="Transparent" MouseLeftButtonUp="OnPrev">
-              <Path Data="M6,5 H8 V19 H6 Z M20,5 V19 L9,12 Z" Fill="White" Stretch="Uniform" Width="15" Height="15"/></Border>
-            <Border Width="40" Height="32" Background="Transparent" MouseLeftButtonUp="OnPlay">
-              <Path x:Name="PlayIcon" Fill="White" Stretch="Uniform" Width="20" Height="20"/></Border>
-            <Border Width="32" Height="32" Background="Transparent" MouseLeftButtonUp="OnNext">
-              <Path Data="M16,5 H18 V19 H16 Z M4,5 V19 L15,12 Z" Fill="White" Stretch="Uniform" Width="15" Height="15"/></Border>
-          </StackPanel>
+            <!-- Zone de clic de 16 px de haut pour une barre de 4 px : clic = se placer dans le titre -->
+            <Border Grid.Row="1" Height="16" Width="242" Margin="0,2,0,0" Background="Transparent" HorizontalAlignment="Left"
+                    Cursor="Hand" MouseLeftButtonUp="OnSeek">
+              <Border x:Name="Track" Height="4" Background="#333333" CornerRadius="2" VerticalAlignment="Center">
+                <Border x:Name="Fill" Width="0" Background="White" CornerRadius="2" HorizontalAlignment="Left"/>
+              </Border>
+            </Border>
+            <StackPanel Grid.Row="2" Orientation="Horizontal" HorizontalAlignment="Center" VerticalAlignment="Center">
+              <Border x:Name="PrevBtn" Width="32" Height="32" Background="Transparent" MouseLeftButtonUp="OnPrev">
+                <Path x:Name="PrevIcon" Data="M6,5 H8 V19 H6 Z M20,5 V19 L9,12 Z" Fill="White" Stretch="Uniform" Width="15" Height="15"/></Border>
+              <Border x:Name="PlayBtn" Width="40" Height="32" Background="Transparent" MouseLeftButtonUp="OnPlay">
+                <Path x:Name="PlayIcon" Fill="White" Stretch="Uniform" Width="20" Height="20"/></Border>
+              <Border x:Name="NextBtn" Width="32" Height="32" Background="Transparent" MouseLeftButtonUp="OnNext">
+                <Path x:Name="NextIcon" Data="M16,5 H18 V19 H16 Z M4,5 V19 L15,12 Z" Fill="White" Stretch="Uniform" Width="15" Height="15"/></Border>
+            </StackPanel>
+          </Grid>
         </Grid>
+        <!-- Reflet du verre liquide (visible seulement dans ce style) -->
+        <Border x:Name="Sheen" IsHitTestVisible="False" Visibility="Collapsed"/>
       </Grid>
     </Border>
   </Canvas>

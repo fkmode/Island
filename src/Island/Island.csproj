@@ -10,10 +10,15 @@
     <RootNamespace>Island</RootNamespace>
     <StartupObject>Island.Program</StartupObject>
     <ApplicationManifest>app.manifest</ApplicationManifest>
-    <Version>0.1.0</Version>
+    <Version>0.3.0</Version>
+    <ApplicationIcon>Assets\Island.ico</ApplicationIcon>
     <InvariantGlobalization>true</InvariantGlobalization>
     <SatelliteResourceLanguages>en</SatelliteResourceLanguages>
   </PropertyGroup>
+  <ItemGroup>
+    <!-- Même icône dans l'exécutable (explorateur, barre des tâches) et dans la zone de notification (lue par Tray.cs) -->
+    <EmbeddedResource Include="Assets\Island.ico" LogicalName="Island.ico" />
+  </ItemGroup>
   <ItemGroup>
     <!-- Garder la même version que l'outil vpk (voir .github/workflows/release.yml) -->
     <PackageReference Include="Velopack" Version="1.2.161" />
